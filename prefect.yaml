@@ -1,0 +1,28 @@
+# prefect.yaml
+name: prefect
+prefect-version: 2.20.8
+
+build:
+
+push:
+
+pull:
+- prefect.deployments.steps.set_working_directory:
+    directory: C:\Users\prami\Work\PythonWorks\prefect
+
+deployments:
+- name: crypto-etl-prod
+  version: 1.0
+  tags: ["crypto", "etl", "production"]
+  description: Full ETL pipeline flow for crypto prices
+  entrypoint: prefect_demo.py:crypto_etl_pipeline
+  parameters: {}
+  work_pool:
+    name: default-agent-pool
+    work_queue_name: default
+    job_variables: {}
+  schedules:
+  - interval: 300.0  # Every 5 minutes (300 seconds)
+    anchor_date: '2025-11-02T13:00:00+05:30'  # IST time
+    timezone: Asia/Kolkata
+    active: true
